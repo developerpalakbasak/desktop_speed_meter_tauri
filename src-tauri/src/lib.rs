@@ -37,14 +37,15 @@ async fn monitor_speed<R: Runtime>(app: tauri::AppHandle<R>) {
 
     loop {
         networks.refresh_list();
+        networks.refresh();
 
         let mut current_rx: u64 = 0;
         let mut current_tx: u64 = 0;
 
         for (name, data) in &networks {
             if !is_virtual_interface(name) {
-                current_rx += data.received() as u64;
-                current_tx += data.transmitted() as u64;
+                current_rx += data.total_received();
+                current_tx += data.total_transmitted();
             }
         }
 
